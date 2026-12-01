@@ -26,6 +26,16 @@ class AuthTest extends TestCase
         $this->assertInstanceOf(Button::class, $control);
     }
 
+    public function testLoginContentSecurityPolicySourcesAllowAppleSdk(): void
+    {
+        self::assertSame(
+            [
+                'script-src' => ['https://appleid.cdn-apple.com/appleauth/static/jsapi/appleid/1/en_US/appleid.auth.js']
+            ],
+            Auth::getLoginContentSecurityPolicySources()
+        );
+    }
+
     public function testAuthDeclaresBooleanResult(): void
     {
         $returnType = (new ReflectionMethod(Auth::class, 'auth'))->getReturnType();
