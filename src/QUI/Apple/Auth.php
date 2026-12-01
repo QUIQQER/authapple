@@ -10,6 +10,7 @@ use QUI;
 use QUI\Exception;
 use QUI\Interfaces\Users\User;
 use QUI\Users\AbstractAuthenticator;
+use QUI\Users\Auth\LoginContentSecurityPolicyProviderInterface;
 use QUI\Locale;
 
 /**
@@ -17,7 +18,7 @@ use QUI\Locale;
  *
  * Authentication handler for Apple authentication
  */
-class Auth extends AbstractAuthenticator
+class Auth extends AbstractAuthenticator implements LoginContentSecurityPolicyProviderInterface
 {
     protected QUI\Interfaces\Users\User | null $User = null;
 
@@ -118,6 +119,16 @@ class Auth extends AbstractAuthenticator
     public static function getLoginControl(): ?QUI\Control
     {
         return new QUI\Apple\Controls\Button();
+    }
+
+    /**
+     * @return array<string, list<string>>
+     */
+    public static function getLoginContentSecurityPolicySources(): array
+    {
+        return [
+            'script-src' => ['https://appleid.cdn-apple.com/appleauth/static/jsapi/appleid/1/en_US/appleid.auth.js']
+        ];
     }
 
     public function getIcon(): string
